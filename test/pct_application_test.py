@@ -242,7 +242,7 @@ def test_lomalinda_application(
 
 
 baseline_addnoise = download_file_fixture(
-    "06ad1216a564b03a289729679861a1a9a90485ee2c33af154314277a95a1fc4951d95f16d699af0a75c71cb247f844ac2d89a09317471f017b69d270b9a86f3b",
+    "768bca458ccfe961e717f82f86692eeb40a44b53569ebba49e32b7ee3863903a4fc315108dac48637e114ad36c4369f26535c2ba6c204fa3ceb853839f03d72e",
     "baseline_addnoise.root",
 )
 
