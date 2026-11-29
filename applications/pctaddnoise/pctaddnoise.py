@@ -41,6 +41,7 @@ def build_parser():
         "--translation",
         default=0.0,
         help="Translation of the detector position in the direction perpendicular to the detector (mm)",
+        type=float,
     )
     parser.add_argument(
         "--noise-position",
@@ -162,8 +163,9 @@ def process(args_info: argparse.Namespace):
     data = uproot.open(args_info.input)[args_info.tree].arrays(library="np")
 
     # Move to entrance and exit detector (new) positions
-    if args_info.verbose and args_info.translation is not None:
-        print("Applying translations…")
+    if args_info.translation is not None:
+        if args_info.verbose:
+            print("Applying translations…")
         for pos in ["X", "Y", "Z"]:
             data[f"Position_{pos}"] += (
                 args_info.translation / data["Direction_Z"]
