@@ -144,7 +144,7 @@ def add_gaussian_noise(data, branch, rng, noise, clamp=None):
         return
 
     try:
-        data[branch] += rng.normal(scale=noise, size=len(data["KineticEnergy"]))
+        data[branch] += rng.normal(scale=noise, size=len(data[branch]))
         if clamp is not None:
             data[branch] = np.where(data[branch] < clamp, clamp, data[branch])
     except KeyError:
