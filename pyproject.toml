@@ -35,7 +35,7 @@ classifiers = [
 ]
 requires-python = ">=3.8"
 dependencies = [
-    "itk-rtk == 2.7.*"
+    "itk-rtk == 3.0.*"
 ]
 [dependency-groups]
 test = ["pytest", "uproot >= 5.7.5", "opengate == 10.1.1"]
