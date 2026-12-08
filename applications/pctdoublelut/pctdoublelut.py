@@ -88,12 +88,14 @@ def tof_fit_mc(
     sim = gate.Simulation()
 
     sim.random_engine = "MersenneTwister"
-    sim.random_seed = seed
     sim.run_timing_intervals = [[0.0 * sec, 1.0 * sec]]
     sim.check_volumes_overlap = False
     sim.g4_verbose = True
     sim.progress_bar = verbose
     sim.output_dir = get_gate_output(output)
+
+    if seed is not None:
+        sim.random_seed = seed
 
     # Misc
     yellow = [1, 1, 0, 1]
