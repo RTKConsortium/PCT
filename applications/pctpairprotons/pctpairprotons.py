@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+import sys
 import argparse
 import itk
 from itk import PCT as pct
@@ -161,7 +162,7 @@ def convert_tof_to_wepl(fit_tof, fit_vel, pairs, quadric, angle):
             for r in np.roots(p)
             if np.imag(r) == 0.0
             and np.real(r) >= 0.0
-            and (d1 / r) * np.polyval(tof_coeffs, r) < tof
+            and 0 < (d1 / r) * np.polyval(tof_coeffs, r) < tof
         ]
         return roots[-1]
 
