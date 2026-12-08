@@ -164,7 +164,13 @@ def convert_tof_to_wepl(fit_tof, fit_vel, pairs, quadric, angle):
             and np.real(r) >= 0.0
             and 0 < (d1 / r) * np.polyval(tof_coeffs, r) < tof
         ]
-        return roots[-1]
+        if len(roots) != 1:
+            print(
+                f"{len(roots)} roots found, aborting. Check your LUTs or the degrees of the polynomials.",
+                file=sys.stdout,
+            )
+            sys.exit(1)
+        return roots[0]
 
     names = pairs.dtype.names
     hull = make_hull(quadric, angle)
