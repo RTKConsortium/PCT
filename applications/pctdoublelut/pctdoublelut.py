@@ -128,7 +128,7 @@ def tof_fit_mc(
     ]
     source.direction.type = "momentum"
     source.direction.momentum = [0, 0, 1]
-    source.n = number_of_particles
+    source.number_of_primaries = number_of_particles
 
     # Physics list
     sim.physics_manager.physics_list_name = "G4EmStandardPhysics_option4"

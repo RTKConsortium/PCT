@@ -38,7 +38,7 @@ dependencies = [
     "itk-rtk == 3.0.*"
 ]
 [dependency-groups]
-test = ["pytest", "uproot >= 5.7.5", "opengate == 10.1.1"]
+test = ["pytest", "uproot >= 5.7.5", "opengate == 10.1.2"]
 
 [project.scripts]
 pctbinning = "itk.pctbinning:main"
