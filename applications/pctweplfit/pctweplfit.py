@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 import argparse
 import sys
+import os
 from multiprocessing import Pool, Manager
 import warnings
 
@@ -14,6 +15,10 @@ epsilon_mm = 1e-5
 def pv(verbose, *args, **kwargs):
     if verbose:
         print(*args, **kwargs)
+
+
+def get_gate_output(output):
+    return os.path.join(output, "gate")
 
 
 def tof_fit_mc(
@@ -49,6 +54,7 @@ def tof_fit_mc(
     sim.progress_bar = verbose
     sim.number_of_threads = 1
     sim.random_seed = seed
+    sim.output_dir = get_gate_output(output)
 
     # Misc
     yellow = [1, 1, 0, 1]
@@ -103,9 +109,8 @@ def tof_fit_mc(
 
         phase_space = sim.add_actor("PhaseSpaceActor", "PhaseSpace" + name)
         phase_space.attached_to = plane.name
-        phase_space.output_filename = (
-            f"{output}/output/l{int(phantom_length_mm)}_ps{name}.root"
-        )
+        phase_space.output_filename = f"l{int(phantom_length_mm)}_ps{name}.root"
+
         phase_space.attributes = [
             "EventID",
             "TrackID",
@@ -149,7 +154,7 @@ def process_phantom_length(
     elosses_phantom_length = []
 
     data = uproot.concatenate(
-        f"{output}/output/l{int(phantom_length)}_*.root", library="np"
+        f"{get_gate_output(output)}/l{int(phantom_length)}_*.root", library="np"
     )
     pv(
         verbose,
