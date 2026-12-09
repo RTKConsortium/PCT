@@ -93,6 +93,7 @@ def tof_fit_mc(
     sim.check_volumes_overlap = False
     sim.g4_verbose = True
     sim.progress_bar = verbose
+    sim.output_dir = get_gate_output(output)
 
     # Misc
     yellow = [1, 1, 0, 1]
@@ -146,9 +147,7 @@ def tof_fit_mc(
 
         phase_space = sim.add_actor("PhaseSpaceActor", "PhaseSpace" + name)
         phase_space.attached_to = plane.name
-        phase_space.output_filename = os.path.join(
-            get_gate_output(output), f"wepl{wepl:.3f}_ps{name}.root"
-        )
+        phase_space.output_filename = f"wepl{wepl:.3f}_ps{name}.root"
         phase_space.attributes = [
             "EventID",
             "TrackID",
