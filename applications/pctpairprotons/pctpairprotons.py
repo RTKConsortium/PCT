@@ -175,7 +175,7 @@ def convert_tof_to_wepl(fit_tof, fit_vel, pairs, quadric, angle):
         d_u = [p["du_in"], p["dv_in"], p["dw_in"]]
         d_d = [p["du_out"], p["dv_out"], p["dw_out"]]
         energy = p["KineticEnergy_in"]
-        tof = p["LocalTime_out"] - p["LocalTime_in"]
+        tof = p["GlobalTime_out"] - p["GlobalTime_in"]
         try:
             tof, d1, d2 = get_tof_and_distance(hull, p_u, d_u, p_d, d_d, energy, tof)
             wepl = tof_to_wepl(tof, d1, d2)
@@ -199,7 +199,7 @@ def process(args_info: argparse.Namespace):
         def verbose(message):
             pass
 
-    measurement_column = "LocalTime" if args_info.store_time else "KineticEnergy"
+    measurement_column = "GlobalTime" if args_info.store_time else "KineticEnergy"
 
     def load_tree_as_df(root_file, tree_name):
 
@@ -307,7 +307,7 @@ def process(args_info: argparse.Namespace):
         verbose("Converting energy loss or TOF to WEPL using single LUT technique…")
         p = np.loadtxt(args_info.fit)
         if args_info.fit_kind == "tof":
-            xs = pairs["LocalTime_out"] - pairs["LocalTime_in"]
+            xs = pairs["GlobalTime_out"] - pairs["GlobalTime_in"]
         elif args_info.fit_kind == "energy":
             xs = pairs["KineticEnergy_in"] - pairs["KineticEnergy_out"]
         else:
