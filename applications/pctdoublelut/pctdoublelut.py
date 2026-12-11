@@ -201,7 +201,7 @@ def tof_fit(wepls, output):
 
 
 def process(args_info: argparse.Namespace):
-    wepls = np.linspace(1.0, args_info.max_wepl, args_info.wepl_samples)
+    wepls = np.linspace(0.0, args_info.max_wepl, args_info.wepl_samples)
 
     results = []
 
