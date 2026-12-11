@@ -157,21 +157,23 @@ def test_pairprotons_singlelut_application(
 
 def test_doublelut_application(tmp_path):
     output = tmp_path / "doublelut"
-    pct.pctdoublelut(f"-o {output} -n 1000 --wepl-samples 10 -e 200 --seed 1234")
+    pct.pctdoublelut(
+        f"-o {output} -n 1000 --wepl-step 25 --max-wepl 250 -e 200 --seed 1234"
+    )
 
     tof_coeffs = np.loadtxt(output / "tof_coeffs_9.txt")
     tof_reference = np.array(
         [
-            -1.304835138529633472e-19,
-            1.356468922636278510e-16,
-            -5.942720434270841880e-14,
-            1.427297715745322610e-11,
-            -2.045269455668975767e-09,
-            1.780062155625161403e-07,
-            -9.118495781246014652e-06,
-            2.525195871208434648e-04,
-            3.058213313702242298e-03,
-            2.589942534059123773e-03,
+            1.02009621e-21,
+            -7.28355189e-19,
+            1.85428704e-16,
+            -1.39008124e-14,
+            -2.12489612e-12,
+            5.30928107e-10,
+            -3.73294802e-08,
+            3.87792933e-06,
+            5.87259634e-03,
+            1.61871915e-07,
         ]
     )
     assert np.allclose(tof_coeffs, tof_reference)
@@ -179,16 +181,16 @@ def test_doublelut_application(tmp_path):
     vel_coeffs = np.loadtxt(output / "vel_coeffs_9.txt")
     vel_reference = np.array(
         [
-            4.582905610876915593e-18,
-            -4.742816184714826704e-15,
-            2.062923179381136339e-12,
-            -4.910573707663995126e-10,
-            6.964091908878167104e-08,
-            -5.995324018840303797e-06,
-            3.031542041296401437e-04,
-            -8.476856480304249125e-03,
-            -4.918237198608615968e-02,
-            1.696467164517849255e02,
+            -9.99962488e-19,
+            9.04462302e-16,
+            -3.37156521e-13,
+            6.61913298e-11,
+            -7.27140455e-09,
+            4.30842309e-07,
+            -1.25933205e-05,
+            -1.59104526e-04,
+            -1.40303819e-01,
+            1.69730573e02,
         ]
     )
     assert np.allclose(vel_reference, vel_coeffs)

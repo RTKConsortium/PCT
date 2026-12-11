@@ -27,10 +27,10 @@ def build_parser():
     )
     parser.add_argument("-m", "--material", help="Material", default="G4_WATER")
     parser.add_argument(
-        "--wepl-samples",
-        help="Number of WEPL samples",
-        default=(2 * 260) + 1,
-        type=int,
+        "--wepl-step",
+        help="Step between two WEPLs",
+        default=1.0,
+        type=float,
     )
     parser.add_argument(
         "--max-wepl",
@@ -201,7 +201,9 @@ def tof_fit(wepls, output):
 
 
 def process(args_info: argparse.Namespace):
-    wepls = np.linspace(0.0, args_info.max_wepl, args_info.wepl_samples)
+    wepls = np.arange(
+        0.0, args_info.max_wepl + args_info.wepl_step, args_info.wepl_step
+    )
 
     results = []
 
