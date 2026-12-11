@@ -4,6 +4,7 @@ import urllib.request
 import numpy as np
 import uproot
 from itk import PCT as pct
+from opengate.contrib.protonct.protonct import protonct
 
 
 def download_file_fixture(file_hash, filename):
@@ -21,14 +22,15 @@ def download_file_fixture(file_hash, filename):
     return fixture
 
 
-phasespacein_root = download_file_fixture(
-    "0f7e8c372b3f0c85ddce3ae192f6542cc291c09ce9710f3702c737fa84aa004f93293553eb824c3ac504b8f8eee7a7d4e03f1370a27aeed78fe249531c3efdda",
-    "PhaseSpaceIn.root",
-)
-phasespaceout_root = download_file_fixture(
-    "452a608c8a1804409c8e21ce13ca2acfd4fa442452c59383f4d42fc88af6881b02d70bf25cdf0bfba688434e5a40b92df0a36b805fb138a8a876565b5b9fc9d6",
-    "PhaseSpaceOut.root",
-)
+@pytest.fixture(scope="session")
+def gate_root_files(tmp_path_factory):
+    basetemp = tmp_path_factory.getbasetemp()
+    protonct(
+        basetemp, projections=1, protons_per_projection=1000, verbose=False, seed=1234
+    )
+    return basetemp / "PhaseSpaceIn.root", basetemp / "PhaseSpaceOut.root"
+
+
 baseline_pairs_mhd = download_file_fixture(
     "c7ea159fbe85a6eb7f2fa42d2e27d5c156ea606f5e79d72f3b9be54bbc51c1093914bb2b443a4e201cc33e527ee58f4392b0317b51bebeccb28e891400b15b39",
     "pairs0000.mhd",
@@ -41,11 +43,11 @@ baseline_pairs_raw = download_file_fixture(
 
 def test_pairprotons_application(
     tmp_path,
-    phasespacein_root,
-    phasespaceout_root,
+    gate_root_files,
     baseline_pairs_mhd,
     baseline_pairs_raw,
 ):
+    phasespacein_root, phasespaceout_root = gate_root_files
     output = tmp_path / "pairs_test.mhd"
     pct.pctpairprotons(
         f"-i {phasespacein_root} -j {phasespaceout_root} -o {output} --plane-in -110 --plane-out 110 --psin PhaseSpaceIn --psout PhaseSpaceOut"
@@ -57,22 +59,22 @@ def test_pairprotons_application(
 
 
 baseline_pairs_time_mhd = download_file_fixture(
-    "dfe2e511b30eb9ab6c5222d2c450f1ac374de269ae0b6766c0f9fa2bf1dc4dc04291990c8da1d718b140b5c5de4fccf8eb533836beaaeb0745b62f443e3c5eb2",
-    "pairs_time0000.mhd",
+    "272fef6bf0365cec0c5254ac0fb180aa274871fc90e4a304922a0fc85166990e827a4d7b369624e404b88a2393180f00ec3c7f77504bf316cc1ea4c0a03cc02f",
+    "baseline_pairs_time.mhd",
 )
 baseline_pairs_time_raw = download_file_fixture(
-    "c14ce5c2a15b2732dee8521b8a29f89e7ae70904cf3cac38900876e78c0280adb2a4b29e5266a319e3e43c10cdd702cd462416dfed795f52a85b50f1f8ff5e0b",
-    "pairs_time0000.raw",
+    "d627d28fed44769070f4c1cd60dcf5335604ea42e2229fe59de7825b0b126511a1bf584c8d69bf33072578052823d5aa1199aa86101bb3dcf1b728f37bb6495d",
+    "baseline_pairs_time.raw",
 )
 
 
 def test_pairprotons_application_store_time(
     tmp_path,
-    phasespacein_root,
-    phasespaceout_root,
+    gate_root_files,
     baseline_pairs_time_mhd,
     baseline_pairs_time_raw,
 ):
+    phasespacein_root, phasespaceout_root = gate_root_files
     output = tmp_path / "pairs_test.mhd"
     pct.pctpairprotons(
         f"-i {phasespacein_root} -j {phasespaceout_root} -o {output} --plane-in -110 --plane-out 110 --psin PhaseSpaceIn --psout PhaseSpaceOut --store-time"
@@ -116,18 +118,18 @@ baseline_pairs_singlelut_mhd = download_file_fixture(
     "baseline_pairs_singlelut.mhd",
 )
 baseline_pairs_singlelut_raw = download_file_fixture(
-    "6ea05c8a910b39d0e0e9ee008a2dae317b8fef7a39a5a58ff927350a9726f8b7cb6b8c8699a8cb48090762b2557428d03d306644b9fa5d57c4692ee345ca9114",
+    "de1c3a569f8cf0be2efac2992d14816dfb11906010d0806577ea450a999505a0e378bcdada441c63319a71bc33dcb419b0e98b81d24e64b9d73a2b8155506d79",
     "baseline_pairs_singlelut.raw",
 )
 
 
 def test_pairprotons_singlelut_application(
     tmp_path,
-    phasespacein_root,
-    phasespaceout_root,
+    gate_root_files,
     baseline_pairs_singlelut_mhd,
     baseline_pairs_singlelut_raw,
 ):
+    phasespacein_root, phasespaceout_root = gate_root_files
     output = tmp_path / "pairs_singlelut.mhd"
 
     coeffs_file = tmp_path / "coeffs.txt"
@@ -199,18 +201,18 @@ baseline_pairs_doublelut_mhd = download_file_fixture(
     "baseline_pairs_doublelut.mhd",
 )
 baseline_pairs_doublelut_raw = download_file_fixture(
-    "ba6b64b8b41f7f2c3b596f3ea18fe886722607a5aa8a19b1a7a9f85df0f4fb435e7ffb21721766739c78c88bda53da60408383570ca3a63b6df138f42540a066",
+    "9c7899ace6cbd386b4f876956d2b470a76afad2a17dc2f8bf5c46307280144f2b33b68bc46f3785cf9c029c876e76ed7866e2faf26097b964840c36922ed1fc7",
     "baseline_pairs_doublelut.raw",
 )
 
 
 def test_pairprotons_doublelut_application(
     tmp_path,
-    phasespacein_root,
-    phasespaceout_root,
+    gate_root_files,
     baseline_pairs_doublelut_mhd,
     baseline_pairs_doublelut_raw,
 ):
+    phasespacein_root, phasespaceout_root = gate_root_files
     output = tmp_path / "pairs_doublelut.mhd"
 
     tof_coeffs = tmp_path / "tof_coeffs.txt"
@@ -286,12 +288,13 @@ def test_lomalinda_application(
 
 
 baseline_addnoise = download_file_fixture(
-    "768bca458ccfe961e717f82f86692eeb40a44b53569ebba49e32b7ee3863903a4fc315108dac48637e114ad36c4369f26535c2ba6c204fa3ceb853839f03d72e",
+    "a6f587deda9e659b26858f7f93a0fba51d5f8b98caba8a21d26951263693f79f3dad7dbe346f24222d566b9b40f6e02d0eb96633820f800a59bd1b4c3b16394e",
     "baseline_addnoise.root",
 )
 
 
-def test_addnoise_application(tmp_path, phasespacein_root, baseline_addnoise):
+def test_addnoise_application(tmp_path, gate_root_files, baseline_addnoise):
+    phasespacein_root, _ = gate_root_files
     output = tmp_path / "noise_test.root"
     tree = "PhaseSpaceIn"
     pct.pctaddnoise(
