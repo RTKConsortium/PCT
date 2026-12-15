@@ -256,31 +256,26 @@ def process(args_info: argparse.Namespace):
 
     results = []
 
-    # Catch DeprecationWarnings coming from opengate and making PCT tests fail
-    # To be removed once the warnings are gone from opengate
-    with warnings.catch_warnings():
-        warnings.filterwarnings("ignore", category=DeprecationWarning)
-
-        with Pool(maxtasksperchild=1) as pool:
-            for wepl in wepls:
-                result = pool.apply_async(
-                    tof_fit_mc,
-                    (
-                        wepl,
-                        args_info.output,
-                        args_info.material,
-                        args_info.phantom_width,
-                        args_info.number_of_particles,
-                        args_info.initial_energy,
-                        args_info.seed,
-                        args_info.verbose,
-                    ),
-                )
-                results.append(result)
-            pool.close()
-            pool.join()
-        for result in results:
-            result.get()
+    with Pool(maxtasksperchild=1) as pool:
+        for wepl in wepls:
+            result = pool.apply_async(
+                tof_fit_mc,
+                (
+                    wepl,
+                    args_info.output,
+                    args_info.material,
+                    args_info.phantom_width,
+                    args_info.number_of_particles,
+                    args_info.initial_energy,
+                    args_info.seed,
+                    args_info.verbose,
+                ),
+            )
+            results.append(result)
+        pool.close()
+        pool.join()
+    for result in results:
+        result.get()
 
     tof_fit(wepls, args_info.output, args_info.verbose)
 
