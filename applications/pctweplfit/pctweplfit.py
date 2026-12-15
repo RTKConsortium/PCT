@@ -365,34 +365,29 @@ def pctweplfit(
 
     results = []
 
-    # Catch DeprecationWarnings coming from opengate and making PCT tests fail
-    # To be removed once the warnings are gone from opengate
-    with warnings.catch_warnings():
-        warnings.filterwarnings("ignore", category=DeprecationWarning)
-
-        with Pool(maxtasksperchild=1) as pool:
-            for phantom_length, seed_phantom_length in zip(phantom_lengths, seeds):
-                result = pool.apply_async(
-                    tof_fit_mc,
-                    (
-                        phantom_length,
-                        output,
-                        phantom_width,
-                        detector_distance,
-                        number_of_particles,
-                        initial_energy,
-                        path_type,
-                        number_of_detectors,
-                        visu,
-                        seed_phantom_length,
-                        verbose,
-                    ),
-                )
-                results.append(result)
-            pool.close()
-            pool.join()
-        for result in results:
-            result.get()
+    with Pool(maxtasksperchild=1) as pool:
+        for phantom_length, seed_phantom_length in zip(phantom_lengths, seeds):
+            result = pool.apply_async(
+                tof_fit_mc,
+                (
+                    phantom_length,
+                    output,
+                    phantom_width,
+                    detector_distance,
+                    number_of_particles,
+                    initial_energy,
+                    path_type,
+                    number_of_detectors,
+                    visu,
+                    seed_phantom_length,
+                    verbose,
+                ),
+            )
+            results.append(result)
+        pool.close()
+        pool.join()
+    for result in results:
+        result.get()
 
     tof_fit(
         phantom_lengths,
