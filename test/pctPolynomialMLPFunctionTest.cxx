@@ -29,9 +29,10 @@ pctPolynomialMLPFunctionTest(int argc, char * argv[])
   auto mlp = pct::PolynomialMLPFunction::New();
 
   // Simple geometry for Init()
+  using PointType = pct::MostLikelyPathFunction<double>::PointType;
   using VectorType = pct::MostLikelyPathFunction<double>::VectorType;
-  VectorType posIn = itk::MakeVector(0.0, 0.0, 0.0);
-  VectorType posOut = itk::MakeVector(0.0, 0.0, 100.0);
+  PointType  posIn = itk::MakePoint(0.0, 0.0, 0.0);
+  PointType  posOut = itk::MakePoint(0.0, 0.0, 100.0);
   VectorType dirIn = itk::MakeVector(0.0, 0.0, 1.0);
   VectorType dirOut = itk::MakeVector(0.0, 0.0, 1.0);
 
