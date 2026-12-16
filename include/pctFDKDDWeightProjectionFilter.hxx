@@ -18,9 +18,7 @@ FDKDDWeightProjectionFilter<TInputImage, TOutputImage>::BeforeThreadedGenerateDa
   {
     // Add correction factor for ramp filter
     const double sdd = m_Geometry->GetSourceToDetectorDistances()[k];
-    if (sdd == 0.) // Parallel
-      m_AngularWeightsAndRampFactor[k] *= 0.5;
-    else // Divergent
+    if (sdd != 0.) // Divergent
     {
       // Zoom + factor 1/2 in eq 176, page 106, Kak & Slaney
       const double sid = m_Geometry->GetSourceToIsocenterDistances()[k];
