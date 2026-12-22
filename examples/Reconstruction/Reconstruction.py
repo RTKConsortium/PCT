@@ -5,6 +5,7 @@ import sys
 import warnings
 from itk import PCT as pct
 from itk import RTK as rtk
+import opengate
 from opengate.contrib.protonct.protonct import protonct
 
 if len(sys.argv) < 2:
@@ -19,11 +20,19 @@ number_of_projections = 90
 gate_folder = os.path.join(output_folder, "gate")
 protonct(gate_folder, projections=number_of_projections, verbose=False)
 
+# opengate compatibility layer
+# Can be removed starting from opengate>10.1.2
+gate_output_folder = (
+    gate_folder
+    if int(opengate.utility.version("opengate").split(".")[2]) > 2
+    else os.path.join("output", gate_folder)
+)
+
 # Add noise to generated data
 for file in ["PhaseSpaceIn", "PhaseSpaceOut"]:
     pct.pctaddnoise(
-        input=os.path.join(gate_folder, f"{file}.root"),
-        output=os.path.join(gate_folder, f"{file}_noisy.root"),
+        input=os.path.join(gate_output_folder, f"{file}.root"),
+        output=os.path.join(gate_output_folder, f"{file}_noisy.root"),
         tree=file,
         material_budget=0.01,
         tracker_distance=10.0,
@@ -36,8 +45,8 @@ for file in ["PhaseSpaceIn", "PhaseSpaceOut"]:
 pairs_folder = os.path.join(output_folder, "pairs")
 os.makedirs(pairs_folder, exist_ok=True)
 pct.pctpairprotons(
-    input_in=os.path.join(gate_folder, "PhaseSpaceIn_noisy.root"),
-    input_out=os.path.join(gate_folder, "PhaseSpaceOut_noisy.root"),
+    input_in=os.path.join(gate_output_folder, "PhaseSpaceIn_noisy.root"),
+    input_out=os.path.join(gate_output_folder, "PhaseSpaceOut_noisy.root"),
     output=os.path.join(pairs_folder, "pairs.mhd"),
     psin="PhaseSpaceIn",
     psout="PhaseSpaceOut",
